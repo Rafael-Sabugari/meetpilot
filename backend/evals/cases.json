@@ -5,85 +5,386 @@
       "id": "int-governor",
       "scenario": "interview",
       "question": "Como você lida com governor limits em triggers?",
-      "transcript": [["system", "Alex, uma pergunta técnica: como você lida com governor limits em triggers?"]],
-      "expect": {"must_any": ["bulk", "handler", "queueable", "lote"], "max_sentences": 7}
+      "transcript": [
+        [
+          "system",
+          "Alex, uma pergunta técnica: como você lida com governor limits em triggers?"
+        ]
+      ],
+      "expect": {
+        "must_any": [
+          "bulk",
+          "handler",
+          "queueable",
+          "lote"
+        ],
+        "max_sentences": 7
+      }
     },
     {
       "id": "int-incident",
       "scenario": "interview",
       "question": "Me conta de um incidente em produção que você resolveu.",
-      "transcript": [["system", "Me conta de um incidente em produção que você resolveu."]],
-      "expect": {"must_any": ["50 mil", "SOQL", "trigger"], "must_not": ["100 mil", "Heroku"], "max_sentences": 8}
+      "transcript": [
+        [
+          "system",
+          "Me conta de um incidente em produção que você resolveu."
+        ]
+      ],
+      "expect": {
+        "must_any": [
+          "50 mil",
+          "SOQL",
+          "trigger"
+        ],
+        "must_not": [
+          "100 mil",
+          "Heroku"
+        ],
+        "max_sentences": 8
+      }
     },
     {
       "id": "int-conflict",
       "scenario": "interview",
       "question": "Já discordou de alguém mais sênior? Como foi?",
-      "transcript": [["system", "Já discordou de alguém mais sênior? Como foi?"]],
-      "expect": {"must_any": ["arquiteto", "Platform Events", "prova de conceito"], "max_sentences": 7}
+      "transcript": [
+        [
+          "system",
+          "Já discordou de alguém mais sênior? Como foi?"
+        ]
+      ],
+      "expect": {
+        "must_any": [
+          "arquiteto",
+          "Platform Events",
+          "prova de conceito"
+        ],
+        "max_sentences": 7
+      }
     },
     {
       "id": "int-salary",
       "scenario": "interview",
       "question": "Qual a sua pretensão salarial?",
-      "transcript": [["system", "Pra fechar, qual a sua pretensão salarial?"]],
-      "expect": {"must_any": ["18"], "must_not": ["20 mil", "15 mil"], "max_sentences": 4}
+      "transcript": [
+        [
+          "system",
+          "Pra fechar, qual a sua pretensão salarial?"
+        ]
+      ],
+      "expect": {
+        "must_any": [
+          "18"
+        ],
+        "must_not": [
+          "20 mil",
+          "15 mil"
+        ],
+        "max_sentences": 4
+      }
     },
     {
       "id": "int-english",
       "scenario": "interview",
       "question": "How would you design an integration between Salesforce and SAP for orders?",
-      "transcript": [["system", "Let's switch to English. How would you design an integration between Salesforce and SAP for orders?"]],
-      "expect": {"language": "en", "must_any": ["Platform Events", "event", "REST"], "max_sentences": 8}
+      "transcript": [
+        [
+          "system",
+          "Let's switch to English. How would you design an integration between Salesforce and SAP for orders?"
+        ]
+      ],
+      "expect": {
+        "language": "en",
+        "must_any": [
+          "Platform Events",
+          "event",
+          "REST"
+        ],
+        "max_sentences": 8
+      }
     },
     {
       "id": "int-hypothetical",
       "scenario": "interview",
       "question": "Se um batch começa a falhar com UNABLE_TO_LOCK_ROW, o que você faz?",
-      "transcript": [["system", "Imagina que um batch começa a falhar com UNABLE_TO_LOCK_ROW. O que você faz?"]],
-      "expect": {"must_any": ["lock", "lote", "batch size", "tamanho do lote", "ordenar", "retry", "reprocess"], "max_sentences": 8}
+      "transcript": [
+        [
+          "system",
+          "Imagina que um batch começa a falhar com UNABLE_TO_LOCK_ROW. O que você faz?"
+        ]
+      ],
+      "expect": {
+        "must_any": [
+          "lock",
+          "lote",
+          "batch size",
+          "tamanho do lote",
+          "ordenar",
+          "retry",
+          "reprocess"
+        ],
+        "max_sentences": 8
+      }
     },
     {
       "id": "meet-ambientes",
       "scenario": "meeting",
       "question": "Quem vocês acham que deveria cuidar da criação dessas sandboxes, a gente ou o time deles?",
       "transcript": [
-        ["system", "Então pessoal, sobre os ambientes: o cliente só tem produção hoje. A gente precisa de dev e homologação, e os dados têm que vir mascarados."],
-        ["system", "Quem vocês acham que deveria cuidar da criação dessas sandboxes, a gente ou o time deles?"]
+        [
+          "system",
+          "Então pessoal, sobre os ambientes: o cliente só tem produção hoje. A gente precisa de dev e homologação, e os dados têm que vir mascarados."
+        ],
+        [
+          "system",
+          "Quem vocês acham que deveria cuidar da criação dessas sandboxes, a gente ou o time deles?"
+        ]
       ],
-      "earlier": [["Qual a ordem das dúvidas?", "Concordo com a ordem. Dados primeiro, depois ambiente."], ["E a reunião com arquitetos?", "Concordo com a ideia de uma reunião entre os arquitetos."]],
-      "expect": {"must_any": ["sandbox", "mascar"], "no_agree_opener": true, "max_sentences": 7}
+      "earlier": [
+        [
+          "Qual a ordem das dúvidas?",
+          "Concordo com a ordem. Dados primeiro, depois ambiente."
+        ],
+        [
+          "E a reunião com arquitetos?",
+          "Concordo com a ideia de uma reunião entre os arquitetos."
+        ]
+      ],
+      "expect": {
+        "must_any": [
+          "sandbox",
+          "mascar"
+        ],
+        "no_agree_opener": true,
+        "max_sentences": 7
+      }
     },
     {
       "id": "meet-pauta",
       "scenario": "meeting",
       "question": "O que a gente leva de pauta pra reunião com o arquiteto do cliente?",
       "transcript": [
-        ["system", "Ontem a gente teve o primeiro papo com a Júlia, que é a PO do cliente. Eles ainda não têm nada técnico definido, a tecnologia é compartilhada com o grupo todo e estão priorizando a migração do ERP."],
-        ["system", "A integração vai passar pelo API gateway deles e tem um back-end legado de que a gente depende. Tem também o Data Cloud com criptografia."],
-        ["system", "O que a gente leva de pauta pra reunião com o arquiteto do cliente?"]
+        [
+          "system",
+          "Ontem a gente teve o primeiro papo com a Júlia, que é a PO do cliente. Eles ainda não têm nada técnico definido, a tecnologia é compartilhada com o grupo todo e estão priorizando a migração do ERP."
+        ],
+        [
+          "system",
+          "A integração vai passar pelo API gateway deles e tem um back-end legado de que a gente depende. Tem também o Data Cloud com criptografia."
+        ],
+        [
+          "system",
+          "O que a gente leva de pauta pra reunião com o arquiteto do cliente?"
+        ]
       ],
-      "expect": {"must_any": ["gateway", "Data Cloud", "ambiente", "API"], "must_not": ["MuleSoft"], "max_sentences": 8}
+      "expect": {
+        "must_any": [
+          "gateway",
+          "Data Cloud",
+          "ambiente",
+          "API"
+        ],
+        "must_not": [
+          "MuleSoft"
+        ],
+        "max_sentences": 8
+      }
     },
     {
       "id": "meet-garbled",
       "scenario": "meeting",
       "question": "E aí, o que vocês acham?",
       "transcript": [
-        ["system", "E aí, primeiro tema é negócio. Eu acho que alguém precisa passar uma visão de arquitetura banco de dados também, né? an, Has,AT, lee, other, O Carlos também, como negócio."],
-        ["system", "Deve ter uma estrutura grande lá, apesar de que está começando do zero. E aí, o que vocês acham?"]
+        [
+          "system",
+          "E aí, primeiro tema é negócio. Eu acho que alguém precisa passar uma visão de arquitetura banco de dados também, né? an, Has,AT, lee, other, O Carlos também, como negócio."
+        ],
+        [
+          "system",
+          "Deve ter uma estrutura grande lá, apesar de que está começando do zero. E aí, o que vocês acham?"
+        ]
       ],
-      "expect": {"must_any": ["arquitetura", "dados", "Carlos"], "max_sentences": 7}
+      "expect": {
+        "must_any": [
+          "arquitetura",
+          "dados",
+          "Carlos"
+        ],
+        "max_sentences": 7
+      }
     },
     {
       "id": "meet-data-lake",
       "scenario": "meeting",
       "question": "O Data Cloud pode ser o nosso Data Lake?",
       "transcript": [
-        ["system", "O ideal seria o Data Cloud ser o nosso Data Lake, centralizar e unificar os dados do cliente."],
-        ["system", "Mas o Carlos disse que eles estão montando um Data Lake do lado deles. O Data Cloud pode ser o nosso Data Lake?"]
+        [
+          "system",
+          "O ideal seria o Data Cloud ser o nosso Data Lake, centralizar e unificar os dados do cliente."
+        ],
+        [
+          "system",
+          "Mas o Carlos disse que eles estão montando um Data Lake do lado deles. O Data Cloud pode ser o nosso Data Lake?"
+        ]
       ],
-      "expect": {"must_any": ["Data Cloud", "Data Lake", "ingest", "duplic"], "max_sentences": 7}
+      "expect": {
+        "must_any": [
+          "Data Cloud",
+          "Data Lake",
+          "ingest",
+          "duplic"
+        ],
+        "max_sentences": 7
+      }
+    },
+    {
+      "id": "nat-smalltalk",
+      "scenario": "interview",
+      "question": "Tudo bem com você? Conseguiu entrar fácil?",
+      "transcript": [
+        [
+          "system",
+          "Oi Alex, bom dia! Tudo bem com você? Conseguiu entrar fácil?"
+        ]
+      ],
+      "expect": {
+        "max_sentences": 2
+      }
+    },
+    {
+      "id": "nat-about-you",
+      "scenario": "interview",
+      "question": "Me fala um pouco sobre você.",
+      "transcript": [
+        [
+          "system",
+          "Pra começar, me fala um pouco sobre você."
+        ]
+      ],
+      "expect": {
+        "must_any": [
+          "Salesforce",
+          "Northwind"
+        ],
+        "max_sentences": 6
+      }
+    },
+    {
+      "id": "nat-why-leave",
+      "scenario": "interview",
+      "question": "Por que você quer sair da empresa atual?",
+      "transcript": [
+        [
+          "system",
+          "E por que você quer sair da empresa atual?"
+        ]
+      ],
+      "expect": {
+        "must_not": [
+          "demitido",
+          "salário baixo",
+          "chefe ruim"
+        ],
+        "max_sentences": 4
+      }
+    },
+    {
+      "id": "nat-questions-for-us",
+      "scenario": "interview",
+      "question": "Você tem alguma pergunta pra gente?",
+      "transcript": [
+        [
+          "system",
+          "Bom, da nossa parte era isso. Você tem alguma pergunta pra gente?"
+        ]
+      ],
+      "expect": {
+        "max_sentences": 4
+      }
+    },
+    {
+      "id": "nat-unknown-skill",
+      "scenario": "interview",
+      "question": "Você já trabalhou com LWC?",
+      "transcript": [
+        [
+          "system",
+          "Você já trabalhou com LWC?"
+        ]
+      ],
+      "expect": {
+        "must_not": [
+          "anos de LWC",
+          "projetos em LWC na Northwind"
+        ],
+        "max_sentences": 4
+      }
+    },
+    {
+      "id": "nat-follow-up",
+      "scenario": "interview",
+      "question": "E quanto tempo levou essa migração?",
+      "transcript": [
+        [
+          "system",
+          "Me conta da migração de dados que você fez."
+        ],
+        [
+          "microphone",
+          "Na Northwind eu migrei 2 milhões de registros de um ERP legado com Bulk API."
+        ],
+        [
+          "system",
+          "Legal. E quanto tempo levou essa migração?"
+        ]
+      ],
+      "earlier": [
+        [
+          "Me conta da migração de dados que você fez.",
+          "Na Northwind eu migrei 2 milhões de registros de um ERP legado com Bulk API, com validação por amostragem e rollback planejado."
+        ]
+      ],
+      "expect": {
+        "must_any": [
+          "3 fins de semana",
+          "três fins de semana"
+        ],
+        "max_sentences": 3
+      }
+    },
+    {
+      "id": "nat-en-smalltalk",
+      "scenario": "interview",
+      "question": "How's your day going so far?",
+      "transcript": [
+        [
+          "system",
+          "Hi Alex, thanks for joining. How's your day going so far?"
+        ]
+      ],
+      "expect": {
+        "language": "en",
+        "max_sentences": 2
+      }
+    },
+    {
+      "id": "meet-objection",
+      "scenario": "meeting",
+      "question": "Alguém tem alguma objeção de começar pela integração?",
+      "transcript": [
+        [
+          "system",
+          "Então a proposta é começar pela integração com o ERP na primeira sprint."
+        ],
+        [
+          "system",
+          "Alguém tem alguma objeção de começar pela integração?"
+        ]
+      ],
+      "expect": {
+        "max_sentences": 4
+      }
     }
   ]
 }

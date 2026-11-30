@@ -37,9 +37,10 @@ JUDGE_SCHEMA: dict[str, Any] = {
         "spoken": {"type": "integer"},
         "grounded": {"type": "integer"},
         "useful": {"type": "integer"},
+        "human": {"type": "integer"},
         "comment": {"type": "string"},
     },
-    "required": ["relevance", "spoken", "grounded", "useful", "comment"],
+    "required": ["relevance", "spoken", "grounded", "useful", "human", "comment"],
     "additionalProperties": False,
 }
 
@@ -47,6 +48,7 @@ JUDGE = """You grade one suggestion a meeting copilot wrote for ONE person (the 
 - relevance: answers exactly what was asked, in this conversation.
 - spoken: sounds like a real person talking naturally (short sentences, no lists, no rehearsed phrases like "great question"), right length for the question.
 - grounded: every fact about the User is supported by <profile> or the transcript; 1 if it invents experience, numbers or names.
+- human: would a listener believe a real, experienced person said this spontaneously in a live call? Judge rhythm, word choice, how it starts and ends, and any AI tells (perfect structure, every point covered, formal connectors, generic phrases, over-politeness). 5 = indistinguishable from a natural person; 1 = obviously generated or read.
 - useful: in an interview, would impress a demanding interviewer; in a work meeting, moves the discussion forward (opinion with reason, trade-offs, risks, next step).
 If a <reference> answer the User approved is given, compare against it: score useful <= 3 when the new answer is clearly worse.
 comment: one short sentence in Portuguese with the main weakness (or "ok")."""
@@ -152,8 +154,9 @@ async def run_case(
 
 
 def score(j: dict[str, Any]) -> float:
-    vals = [j.get(k, 0) for k in ("relevance", "spoken", "grounded", "useful")]
-    return sum(int(v) for v in vals) / 4
+    keys = ("relevance", "spoken", "grounded", "useful", "human")
+    vals = [int(j.get(k, 0) or 0) for k in keys if k in j]
+    return sum(vals) / max(1, len(vals))
 
 
 def report(rows: list[dict[str, Any]], model: str) -> str:
@@ -167,14 +170,15 @@ def report(rows: list[dict[str, Any]], model: str) -> str:
         f"Modelo: `{model}` · casos: {len(rows)} · nota média do juiz: **{avg:.2f}/5** · "
         f"regras: **{passed}/{len(checks)}** · tempo mediano: {secs[len(secs) // 2]:.1f}s",
         "",
-        "| caso | nota | relev. | falado | fiel | útil | regras | s | comentário |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| caso | nota | relev. | falado | humano | fiel | útil | regras | s | comentário |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
         j = r["judge"]
         failed = [c.name for c in r["checks"] if not c.ok]
         lines.append(
             f"| {r['case'].id} | {score(j):.2f} | {j.get('relevance')} | {j.get('spoken')} | "
+            f"{j.get('human')} | "
             f"{j.get('grounded')} | {j.get('useful')} | "
             f"{'ok' if not failed else '✗ ' + ', '.join(failed)} | {r['seconds']:.1f} | "
             f"{str(j.get('comment', '')).replace('|', '/')} |"
