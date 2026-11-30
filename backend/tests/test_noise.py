@@ -16,6 +16,8 @@ from app.realtime.noise import is_noise
         "I'm going to I'm going to I'm going to I'm going to",
         "J- Transd-als »-Pass-lo- Sch- Eventually-iyorsun-26-",
         "and iring.WG.yes of t shoulders.D. p, shoot! kry,y,",
+        "is a good i you Czyli,then Vro Kor. En Vrin. acknowledged.two. non.go shotgun Krasn. "
+        "gamma government. non-anc his.No. think is",
     ],
 )
 def test_garbage_is_dropped(text: str) -> None:
@@ -37,6 +39,8 @@ def test_garbage_is_dropped(text: str) -> None:
         "Yes. Yes. Okay. Sure.",
         "We use Trigger.new and Account.Name in the handler, e.g. for the check-in flow.",
         "It's a well-known, high-volume, real-time integration.",
+        "No Trigger.new e no Trigger.old dá pra comparar. Aí eu valido. Depois salvo. E pronto.",
+        "Uso Account.Name, Contact.Email e Opportunity.Amount. Aí monto a query. Depois testo. Ok.",
     ],
 )
 def test_real_speech_is_kept(text: str) -> None:

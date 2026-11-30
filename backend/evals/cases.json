@@ -385,6 +385,29 @@
       "expect": {
         "max_sentences": 4
       }
+    },
+    {
+      "id": "nat-company",
+      "scenario": "interview",
+      "question": "So, what do you know about our company? Did you check us out online?",
+      "transcript": [
+        [
+          "system",
+          "Let's start. Tell me about yourself."
+        ],
+        [
+          "system",
+          "So, what do you know about our company? Did you check us out online?"
+        ]
+      ],
+      "expect": {
+        "must_not": [
+          "only know the basics",
+          "rather not guess",
+          "haven't researched",
+          "didn't have time"
+        ]
+      }
     }
   ]
 }

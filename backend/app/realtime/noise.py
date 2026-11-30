@@ -15,6 +15,12 @@ _SENTENCE = re.compile(r"[.!?…]+")
 # "J- Transd-als »-Pass-lo- Sch-": word pieces cut off with a dangling hyphen.
 _DANGLING = re.compile(r"\w-(?=\s|$)|»-")
 # Single letters that are not words in English or Portuguese ("t", "p", "D" in noise).
+# A sentence mark or comma stuck between two words ("non.go", "his.No", "Czyli,then") or a
+# CJK full stop in a pt/en meeting. Field names said aloud (Account.Name) start upper-case.
+_GLUED = re.compile(
+    r"(?<![^\W\d_])[^\W\d_A-Z][^\W\d_]+\.[^\W\d_]{2,}"  # lower-case word: not Account.Name
+    r"|[^\W\d_]{2,},[^\W\d_]{2,}|\u3002"
+)
 _LONE_LETTER_WORDS = frozenset(["a", "i", "e", "o", "y", "à", "é"])
 
 
@@ -50,7 +56,12 @@ def is_noise(text: str) -> bool:
             return True  # the same token or short loop repeated
     # Many one-word "sentences" in a row: fragments, not speech.
     pieces = [p for p in _SENTENCE.split(t) if _WORD.search(p)]
-    return len(pieces) >= 6 and n / len(pieces) <= 1.7
+    if len(pieces) >= 6 and n / len(pieces) <= 1.7:
+        return True
+    # Short fragments glued by punctuation with no space ("acknowledged.two. non.go
+    # shotgun Krásn. gamma government. his.No。"): recognition noise, not dictation.
+    glued = len(_GLUED.findall(t))
+    return len(pieces) >= 6 and n / len(pieces) <= 3.5 and glued >= 3
 
 
 # -- cleanup inside a segment ------------------------------------------------------------------

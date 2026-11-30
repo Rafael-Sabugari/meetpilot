@@ -530,3 +530,10 @@ def test_scenarios_change_how_answers_are_written() -> None:
     assert "WORKING MEETING" in meeting and "JOB INTERVIEW" not in meeting
     assert "trade-offs" in meeting and "Rule 11 does not apply" in meeting
     assert interview == instructions("pt-BR", "natural", "interview")
+
+
+def test_company_question_never_sounds_unprepared() -> None:
+    from app.ai.copilot import instructions
+
+    text = instructions("en", "natural", scenario="interview")
+    assert "what do you know about us?" in text and "never say the User didn't research" in text
