@@ -306,3 +306,4 @@ Last updated: 2026-11-24. Legend: ✅ done · 🔄 in progress · ⛔ blocked ·
 - [x] "já trabalhou com X?" quando X não está no perfil: nunca afirma nem usa colchete; diz com naturalidade que não foi o foco e faz ponte com a experiência real mais próxima
 - [x] filtro de lixo: fragmentos colados por pontuação sem espaço ("acknowledged.two. non.go… his.No。") — nomes de campo ditos em voz alta (Account.Name, Trigger.new) continuam
 - [x] "o que você sabe sobre a empresa?": nunca "só sei o básico / prefiro não chutar"; usa o que o contexto diz da empresa; sem nada, fala do que atrai na vaga ligado à experiência real e devolve uma pergunta específica
+- [x] "fale sobre você": apresentação da pessoa (quem é, setores, o tipo de trabalho que gosta, trajetória em uma linha, o que busca); projeto atual só como menção curta, sem virar caso detalhado
