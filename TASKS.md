@@ -307,3 +307,5 @@ Last updated: 2026-11-24. Legend: ✅ done · 🔄 in progress · ⛔ blocked ·
 - [x] filtro de lixo: fragmentos colados por pontuação sem espaço ("acknowledged.two. non.go… his.No。") — nomes de campo ditos em voz alta (Account.Name, Trigger.new) continuam
 - [x] "o que você sabe sobre a empresa?": nunca "só sei o básico / prefiro não chutar"; usa o que o contexto diz da empresa; sem nada, fala do que atrai na vaga ligado à experiência real e devolve uma pergunta específica
 - [x] "fale sobre você": apresentação da pessoa (quem é, setores, o tipo de trabalho que gosta, trajetória em uma linha, o que busca); projeto atual só como menção curta, sem virar caso detalhado
+- [x] bug: com "thinking" o Sonnet às vezes escreve a resposta como texto em vez de chamar a ferramenta, e a sugestão sumia ("the AI returned no answer"); agora o texto vira a resposta (também no streaming)
+- [x] ideias do Minuta (estudo do app instalado): responder todas as partes de pergunta composta; corrigir termo técnico mal transcrito pelo contexto. Regras de formato técnico e "sem história em pergunta conceitual" testadas e não aplicadas (empate dentro do ruído: teste A/A deu 10×13)

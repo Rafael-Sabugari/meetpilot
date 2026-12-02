@@ -112,17 +112,31 @@ def _usage_in(usage: dict[str, Any]) -> int:
     )
 
 
-def parse_response(body: dict[str, Any], schema_name: str) -> tuple[dict[str, Any], int, int]:
+def text_fallback(text: str, text_field: str | None) -> dict[str, Any] | None:
+    """With tool_choice "auto" (models with thinking) the model sometimes writes the
+    answer as plain text instead of calling the tool; keep it rather than failing."""
+    text = text.strip()
+    return {text_field: text} if text_field and text else None
+
+
+def parse_response(
+    body: dict[str, Any], schema_name: str, text_field: str | None = None
+) -> tuple[dict[str, Any], int, int]:
     """Extract the tool input and token usage from a Messages API body."""
     stop = body.get("stop_reason")
     if stop == "refusal":
         raise LLMError("the AI declined to answer this request", retryable=False)
     data: dict[str, Any] | None = None
+    text = ""
     for block in body.get("content") or []:
         if block.get("type") == "tool_use" and block.get("name") == schema_name:
             inp = block.get("input")
             if isinstance(inp, dict):
                 data = inp
+        elif block.get("type") == "text":
+            text += str(block.get("text") or "")
+    if data is None and stop != "max_tokens":
+        data = text_fallback(text, text_field)
     if data is None:
         if stop == "max_tokens":
             raise LLMError("the AI response was incomplete (max_tokens)", retryable=True)
@@ -170,6 +184,8 @@ class AnthropicProvider:
         headers = {"anthropic-beta": "fine-grained-tool-streaming-2025-05-14"}
         for attempt in (0, 1, 2):
             buf, tin, tout, in_tool, last = "", 0, 0, False, ""
+            plain, in_text = "", False
+            text_field = _text_field(payload["tools"][0].get("input_schema") or {})
             stop: str | None = None
             try:
                 async with self._client.stream(
@@ -202,6 +218,14 @@ class AnthropicProvider:
                             in_tool = (
                                 block.get("type") == "tool_use" and block.get("name") == schema_name
                             )
+                            in_text = block.get("type") == "text"
+                        elif kind == "content_block_delta" and in_text and text_field:
+                            delta = ev.get("delta") or {}
+                            if delta.get("type") == "text_delta":
+                                plain += delta.get("text") or ""
+                                if not buf and len(plain) - len(last) >= 16:
+                                    last = plain
+                                    await on_partial(plain.strip())
                         elif kind == "content_block_delta" and in_tool:
                             delta = ev.get("delta") or {}
                             if delta.get("type") == "input_json_delta":
@@ -212,7 +236,7 @@ class AnthropicProvider:
                                     last = text
                                     await on_partial(text)
                         elif kind == "content_block_stop":
-                            in_tool = False
+                            in_tool = in_text = False
                         elif kind == "message_delta":
                             stop = (ev.get("delta") or {}).get("stop_reason") or stop
                             tout = int((ev.get("usage") or {}).get("output_tokens") or tout)
@@ -230,6 +254,8 @@ class AnthropicProvider:
                 data = json.loads(buf) if buf else None
             except ValueError:
                 data = None
+            if not isinstance(data, dict):
+                data = text_fallback(plain, text_field)
             if not isinstance(data, dict):
                 raise LLMError("the AI returned no answer", retryable=True)
             return data, tin, tout
@@ -279,8 +305,12 @@ class AnthropicProvider:
             raise LLMError("the AI service is unreachable", retryable=True) from e
         if resp.status_code != 200:
             _raise_for_status(resp.status_code)
-        data, tin, tout = parse_response(resp.json(), schema_name)
+        data, tin, tout = parse_response(resp.json(), schema_name, _text_field(schema))
         return LLMResult(data=data, input_tokens=tin, output_tokens=tout, model=self._model)
+
+
+def _text_field(schema: dict[str, Any]) -> str | None:
+    return "answer" if "answer" in (schema.get("properties") or {}) else None
 
 
 def _raise_for_status(code: int) -> None:

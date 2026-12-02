@@ -238,3 +238,16 @@ def test_streaming_reports_the_answer_while_it_is_written() -> None:
     assert (res.input_tokens, res.output_tokens) == (15, 42)
     assert partials and all(str(ANSWER["answer"]).startswith(x) for x in partials)
     assert len(partials) >= 2
+
+
+def test_plain_text_answer_is_kept_when_the_tool_is_skipped() -> None:
+    # With thinking the tool choice is "auto", and the model sometimes just writes the answer.
+    body = {
+        "stop_reason": "end_turn",
+        "content": [{"type": "thinking"}, {"type": "text", "text": " Sim, uso bastante. "}],
+        "usage": {"input_tokens": 5, "output_tokens": 3},
+    }
+    data, _, _ = parse_response(body, "copilot_answer", "answer")
+    assert data == {"answer": "Sim, uso bastante."}
+    with pytest.raises(LLMError):
+        parse_response(body, "copilot_answer")  # schemas without an answer field still fail

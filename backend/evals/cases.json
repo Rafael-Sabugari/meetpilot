@@ -408,6 +408,80 @@
           "didn't have time"
         ]
       }
+    },
+    {
+      "id": "tech-queueable",
+      "scenario": "interview",
+      "question": "O que é um Queueable Apex?",
+      "transcript": [
+        [
+          "system",
+          "O que é um Queueable Apex?"
+        ]
+      ],
+      "expect": {
+        "must_not": [
+          "no meu último projeto",
+          "no projeto da",
+          "na Northwind"
+        ]
+      }
+    },
+    {
+      "id": "tech-flow-vs-apex",
+      "scenario": "interview",
+      "question": "Quando você usa Flow e quando usa Apex?",
+      "transcript": [
+        [
+          "system",
+          "Quando você usa Flow e quando usa Apex?"
+        ]
+      ],
+      "expect": {}
+    },
+    {
+      "id": "tech-troubleshoot",
+      "scenario": "interview",
+      "question": "Um batch que roda toda noite começou a falhar com 'Too many SOQL queries'. Como você investigaria?",
+      "transcript": [
+        [
+          "system",
+          "Um batch que roda toda noite começou a falhar com 'Too many SOQL queries'. Como você investigaria?"
+        ]
+      ],
+      "expect": {}
+    },
+    {
+      "id": "compound",
+      "scenario": "interview",
+      "question": "Fala um pouco da sua última experiência. E por que você quer sair de lá?",
+      "transcript": [
+        [
+          "system",
+          "Fala um pouco da sua última experiência."
+        ],
+        [
+          "system",
+          "E por que você quer sair de lá?"
+        ]
+      ],
+      "expect": {}
+    },
+    {
+      "id": "misheard",
+      "scenario": "interview",
+      "question": "Você já trabalhou com light wing web components e como passa dado entre eles?",
+      "transcript": [
+        [
+          "system",
+          "Você já trabalhou com light wing web components e como passa dado entre eles?"
+        ]
+      ],
+      "expect": {
+        "must_not": [
+          "light wing"
+        ]
+      }
     }
   ]
 }
