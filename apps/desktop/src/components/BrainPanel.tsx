@@ -13,6 +13,7 @@ import {
   type Memory,
   type Turn,
 } from "../lib/brain";
+import { RichText } from "./RichText";
 
 type T = (k: MessageKey) => string;
 type Tab = "ask" | "briefing" | "memories" | "note";
@@ -271,7 +272,7 @@ function Briefing(props: { t: T; locale: string; userContext: string | null; onS
       {error && <p className="error-text">{error}</p>}
       {result && (
         <div className="brain__msg brain__msg--brain">
-          <p className="brain__text">{result.answer}</p>
+          <RichText className="brain__text" text={result.answer} />
           <Sources t={t} locale={locale} sources={result.sources} onSource={onSource} />
           <button
             className="btn btn--small"

@@ -7,6 +7,7 @@ import { brain, formatDate } from "../lib/brain";
 import { historyFor, loadChat, saveChat, type AssistantMsg } from "../lib/assistant";
 import { loadLivePrefs } from "../lib/liveOptions";
 import { startOverlayDrag } from "../lib/overlayDrag";
+import { RichText } from "./RichText";
 
 const hide = () => {
   if (isTauri()) void getCurrentWindow().hide().catch(() => {});
@@ -120,7 +121,11 @@ export function AssistantView(props: { t: (k: MessageKey) => string }) {
         {chat.map((m, i) => (
           <div key={i} className={`jarvis__msg jarvis__msg--${m.role}`}>
             <span className="jarvis__who">{m.role === "user" ? t("assistant.you") : "✦ MEETPILOT"}</span>
-            <p className="jarvis__text">{m.text}</p>
+            {m.role === "brain" ? (
+              <RichText className="jarvis__text" text={m.text} />
+            ) : (
+              <p className="jarvis__text">{m.text}</p>
+            )}
             {m.role === "brain" && (
               <div className="jarvis__meta">
                 {m.sources?.map((s) => (
